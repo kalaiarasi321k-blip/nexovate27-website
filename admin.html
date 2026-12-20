@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | NEXOVATE'27</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+    <div class="grid-background"></div>
+
+    <header class="admin-header">
+        <a href="/" class="logo">NEXO<span>VATE</span><sup>'27</sup></a>
+
+        <div class="header-actions">
+            <a href="/" class="ghost-btn">VIEW SITE ↗</a>
+            <button type="button" id="logoutBtn" class="ghost-btn danger-btn hidden">LOGOUT</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- LOGIN VIEW -->
+        <section id="loginView" class="login-section">
+            <div class="login-card">
+                <span class="section-tag">ORGANISER ACCESS</span>
+                <h1>ADMIN<br><span>LOGIN.</span></h1>
+                <p class="login-subtitle">
+                    Sign in to view NEXOVATE'27 participant registrations and export CSV reports.
+                </p>
+
+                <form id="loginForm" autocomplete="off">
+                    <div class="form-group">
+                        <label for="adminUsername">USERNAME</label>
+                        <input
+                            type="text"
+                            id="adminUsername"
+                            name="username"
+                            placeholder="Enter admin username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">PASSWORD</label>
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            name="password"
+                            placeholder="Enter admin password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" id="loginBtn" class="primary-btn full-width">
+                        SIGN IN ↗
+                    </button>
+
+                    <p id="loginMessage" class="status-message" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD VIEW -->
+        <section id="dashboardView" class="dashboard-section hidden">
+            <div class="dashboard-head">
+                <div>
+                    <span class="section-tag">NEXOVATE'27 / ORGANISER CONSOLE</span>
+                    <h1>REGISTRATIONS</h1>
+                    <p class="signed-in-note">Signed in as <strong id="signedInUser">admin</strong></p>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button type="button" id="refreshBtn" class="ghost-btn">REFRESH ↻</button>
+                    <button type="button" id="exportBtn" class="primary-btn">EXPORT CSV ↓</button>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid" id="statsGrid">
+                <article class="stat-card total-card">
+                    <span>TOTAL REGISTRATIONS</span>
+                    <strong id="totalCount">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>PAPER PRESENTATION</span>
+                    <strong data-event-count="Paper Presentation">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>CODE COMBAT</span>
+                    <strong data-event-count="Code Combat">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>UI ROYALE</span>
+                    <strong data-event-count="UI Royale">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>IPL AUCTION</span>
+                    <strong data-event-count="IPL Auction">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>CLEVER QUEST</span>
+                    <strong data-event-count="Clever Quest">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>BLUFF THE BRAIN</span>
+                    <strong data-event-count="Bluff The Brain">0</strong>
+                </article>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="toolbar">
+                <div class="search-group">
+                    <label for="searchInput">SEARCH</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by ID, name, team, email, phone, college..."
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="eventFilter">EVENT</label>
+                    <select id="eventFilter">
+                        <option value="">All Events</option>
+                        <option value="Paper Presentation">Paper Presentation</option>
+                        <option value="Code Combat">Code Combat</option>
+                        <option value="UI Royale">UI Royale</option>
+                        <option value="IPL Auction">IPL Auction</option>
+                        <option value="Clever Quest">Clever Quest</option>
+                        <option value="Bluff The Brain">Bluff The Brain</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-meta">
+                <span id="showingCount">Showing 0 registrations</span>
+                <span id="dashboardMessage" class="status-message inline" aria-live="polite"></span>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+                <table class="registrations-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Team</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Institute</th>
+                            <th>Dept</th>
+                            <th>Year</th>
+                            <th>Event</th>
+                            <th>Registered (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsBody">
+                        <tr>
+                            <td colspan="10" class="empty-row">Loading registrations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
